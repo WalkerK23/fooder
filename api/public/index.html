@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fooder</title>
+  <meta name="description" content="Swipe through restaurants near you and pick one fast.">
+  <meta name="theme-color" content="#FFC93C">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fooder">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Start -->
+    <section id="start" class="screen active" aria-labelledby="start-title">
+      <div class="start-top">
+        <img src="icon.svg" alt="" class="start-icon" width="96" height="96">
+        <h1 id="start-title" class="wordmark">fooder</h1>
+        <p class="lede">Swipe through places near you. Tap the one you want.</p>
+      </div>
+      <div class="start-actions">
+        <button class="btn btn-ink" id="use-location">Use my location</button>
+        <button class="btn btn-plain" id="use-downtown">Start from downtown Athens</button>
+        <p class="hint" id="start-msg" role="status"></p>
+      </div>
+      <button class="link" id="open-log">Test results</button>
+    </section>
+
+    <!-- Deck -->
+    <section id="deck-screen" class="screen" aria-label="Restaurants">
+      <header class="bar">
+        <button class="bar-logo" id="home" aria-label="Back to start">
+          <img src="icon.svg" alt="" width="32" height="32"><span>fooder</span>
+        </button>
+        <span class="clock" id="clock" aria-label="Time so far">0:00</span>
+      </header>
+      <div class="deck" id="deck" aria-live="polite"></div>
+      <div class="controls">
+        <button class="round round-pass" id="btn-pass" aria-label="Pass">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button class="btn btn-ink btn-eat" id="btn-eat">Eat here</button>
+        <button class="round round-more" id="btn-more" aria-label="More like this">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </button>
+      </div>
+      <p class="legend">Swipe left to pass, right for more like this. Tap a card to pick it.</p>
+    </section>
+
+    <!-- Picked -->
+    <section id="picked" class="screen" aria-labelledby="picked-name">
+      <div class="picked-card">
+        <p class="picked-kicker">You're eating at</p>
+        <h2 id="picked-name"></h2>
+        <p id="picked-meta" class="picked-meta"></p>
+        <p id="picked-address" class="picked-address"></p>
+        <div class="stat">
+          <span class="stat-num" id="picked-time"></span>
+          <span class="stat-label" id="picked-swipes"></span>
+        </div>
+      </div>
+      <div class="picked-actions">
+        <a class="btn btn-ink" id="directions" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-plain" id="call">Call</a>
+        <button class="link" id="again">Pick again</button>
+      </div>
+    </section>
+
+    <!-- Test log -->
+    <section id="log" class="screen" aria-labelledby="log-title">
+      <header class="bar">
+        <button class="bar-logo" id="log-back" aria-label="Back to start">
+          <img src="icon.svg" alt="" width="32" height="32"><span>fooder</span>
+        </button>
+      </header>
+      <h2 id="log-title" class="log-title">Test results</h2>
+      <p class="hint">Each pick on this phone is timed from the first card to "Eat here". Add a note (like the tester's initials) before each run.</p>
+      <label class="note-field">Tester note
+        <input id="tester-note" type="text" placeholder="e.g. P3, junior" autocomplete="off">
+      </label>
+      <div class="log-table-wrap"><table class="log-table" id="log-table"></table></div>
+      <div class="log-actions">
+        <button class="btn btn-ink" id="copy-log">Copy as spreadsheet rows</button>
+        <button class="link" id="clear-log">Clear results</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

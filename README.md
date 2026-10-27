@@ -1,2 +1,35 @@
-# fooder
-App I'm creating in ENTR 5500
+# Fooder
+
+Swipe through Athens restaurants and pick one fast. Built for ENTR 5500.
+
+Everything lives in `api/`: one Node server (no dependencies) that serves both the restaurant API and the swipe web app.
+
+```
+cd api
+npm start            # http://localhost:3000
+```
+
+## The app (`api/public/`)
+- **Start:** use your location, or start from downtown Athens (College Ave & Clayton St).
+- **Swipe left** to pass, **swipe right** for more like this, **tap a card** (or "Eat here") to pick it.
+- "More like this" raises the score of that category (+2) and price level (+1); passing lowers the category (−1). The remaining cards are re-sorted by score.
+- After a pick: directions (Apple Maps on iPhone/Mac, Google Maps elsewhere) and a call button.
+- **Test results:** every pick is timed from the first card to "Eat here" and saved on that phone. Add a tester note before each run, then "Copy as spreadsheet rows" to paste into Sheets or Excel.
+
+## API routes
+| Route | Returns |
+|---|---|
+| `/` | the web app |
+| `/health` | health check (JSON) |
+| `/restaurants` | all restaurants |
+| `/restaurants?category=Pizza` | filter by category (case-insensitive) |
+| `/restaurants?price=$` | filter by price (`$` may need to be `%24`) |
+| `/restaurants?search=waffle` | name search |
+| `/restaurants/nearby?lat=33.958&lng=-83.376&radius=10` | places within `radius` miles, closest first, with `distanceMiles` (defaults: downtown Athens, 10 mi) |
+| `/restaurants/:id` | one restaurant |
+| `/categories` | unique categories |
+
+## Data notes
+- `lat`/`lng` are **estimates** and every restaurant has `"coordsVerified": false`. Check each against a map and flip it to `true` once confirmed. Directions use the street address, not the coordinates, so they still go to the right place.
+- Distances are straight-line (haversine), so real walking or driving distance is a bit longer.
+- Price levels are estimates, not sourced.

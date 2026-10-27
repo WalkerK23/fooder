@@ -4,151 +4,303 @@
     "name": "Last Resort Grill",
     "category": "Southern",
     "phone": "(706) 549-0810",
-    "address": { "street": "184 W Clayton St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$"
+    "address": {
+      "street": "184 W Clayton St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$",
+    "lat": 33.9585,
+    "lng": -83.3779,
+    "coordsVerified": false
   },
   {
     "id": 2,
     "name": "Mama's Boy",
     "category": "Breakfast & Brunch",
     "phone": "(706) 548-6249",
-    "address": { "street": "197 Oak St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$"
+    "address": {
+      "street": "197 Oak St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$",
+    "lat": 33.9552,
+    "lng": -83.3641,
+    "coordsVerified": false
   },
   {
     "id": 3,
     "name": "Taqueria Tsunami",
     "category": "Latin-Asian Fusion",
     "phone": "(706) 621-7999",
-    "address": { "street": "320 E Clayton St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "320 E Clayton St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.959,
+    "lng": -83.3712,
+    "coordsVerified": false
   },
   {
     "id": 4,
     "name": "FIVE Athens",
     "category": "American",
     "phone": "(706) 543-5515",
-    "address": { "street": "269 N Hull St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$"
+    "address": {
+      "street": "269 N Hull St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$",
+    "lat": 33.9605,
+    "lng": -83.3786,
+    "coordsVerified": false
   },
   {
     "id": 5,
     "name": "Seabear Oyster Bar",
     "category": "Seafood",
     "phone": "(706) 850-4367",
-    "address": { "street": "297 Prince Ave, Ste 10", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$$"
+    "address": {
+      "street": "297 Prince Ave, Ste 10",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$$",
+    "lat": 33.9653,
+    "lng": -83.386,
+    "coordsVerified": false
   },
   {
     "id": 6,
     "name": "Ted's Most Best",
     "category": "Pizza",
     "phone": "(706) 543-1523",
-    "address": { "street": "254 W Washington St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "254 W Washington St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.9598,
+    "lng": -83.3792,
+    "coordsVerified": false
   },
   {
     "id": 7,
     "name": "Porterhouse Grill",
     "category": "Steakhouse",
     "phone": "(706) 369-0990",
-    "address": { "street": "459 E Broad St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$$"
+    "address": {
+      "street": "459 E Broad St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$$",
+    "lat": 33.9575,
+    "lng": -83.37,
+    "coordsVerified": false
   },
   {
     "id": 8,
     "name": "Five & Ten",
     "category": "Southern",
     "phone": "(706) 546-7300",
-    "address": { "street": "1073 S Milledge Ave", "city": "Athens", "state": "GA", "zip": "30605" },
-    "price": "$$$"
+    "address": {
+      "street": "1073 S Milledge Ave",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30605"
+    },
+    "price": "$$$",
+    "lat": 33.9406,
+    "lng": -83.3884,
+    "coordsVerified": false
   },
   {
     "id": 9,
     "name": "The National",
     "category": "Mediterranean",
     "phone": "(706) 549-3450",
-    "address": { "street": "232 W Hancock Ave", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$$"
+    "address": {
+      "street": "232 W Hancock Ave",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$$",
+    "lat": 33.9608,
+    "lng": -83.379,
+    "coordsVerified": false
   },
   {
     "id": 10,
     "name": "Dawg Gone Good BBQ",
     "category": "BBQ",
     "phone": "(706) 207-6562",
-    "address": { "street": "224 W Hancock Ave", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "224 W Hancock Ave",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.9608,
+    "lng": -83.3787,
+    "coordsVerified": false
   },
   {
     "id": 11,
     "name": "Cali N Tito's",
     "category": "Latin American",
     "phone": "(706) 227-9979",
-    "address": { "street": "1427 S Lumpkin St", "city": "Athens", "state": "GA", "zip": "30605" },
-    "price": "$"
+    "address": {
+      "street": "1427 S Lumpkin St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30605"
+    },
+    "price": "$",
+    "lat": 33.9393,
+    "lng": -83.3822,
+    "coordsVerified": false
   },
   {
     "id": 12,
     "name": "Big City Bread Cafe",
     "category": "Cafe",
     "phone": "(706) 353-0029",
-    "address": { "street": "393 N Finley St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "393 N Finley St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.9634,
+    "lng": -83.3843,
+    "coordsVerified": false
   },
   {
     "id": 13,
     "name": "White Tiger Gourmet",
     "category": "BBQ",
     "phone": "(706) 353-6847",
-    "address": { "street": "214 Hiawassee Ave", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "214 Hiawassee Ave",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.968,
+    "lng": -83.387,
+    "coordsVerified": false
   },
   {
     "id": 14,
     "name": "Trappeze Pub",
     "category": "Pub",
     "phone": "(706) 543-8997",
-    "address": { "street": "269 N Hull St #6", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$$"
+    "address": {
+      "street": "269 N Hull St #6",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$$",
+    "lat": 33.9605,
+    "lng": -83.3786,
+    "coordsVerified": false
   },
   {
     "id": 15,
     "name": "Clocked!",
     "category": "Burgers",
     "phone": "(706) 548-9175",
-    "address": { "street": "259 W Washington St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "259 W Washington St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.9596,
+    "lng": -83.3793,
+    "coordsVerified": false
   },
   {
     "id": 16,
     "name": "Peppino's Pizza",
     "category": "Pizza",
     "phone": "(706) 613-1616",
-    "address": { "street": "950 Whitehall Rd", "city": "Athens", "state": "GA", "zip": "30605" },
-    "price": "$$"
+    "address": {
+      "street": "950 Whitehall Rd",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30605"
+    },
+    "price": "$$",
+    "lat": 33.907,
+    "lng": -83.383,
+    "coordsVerified": false
   },
   {
     "id": 17,
     "name": "Chick-fil-A (Beechwood)",
     "category": "Chicken",
     "phone": "(706) 613-7115",
-    "address": { "street": "196 Alps Rd", "city": "Athens", "state": "GA", "zip": "30606" },
-    "price": "$"
+    "address": {
+      "street": "196 Alps Rd",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30606"
+    },
+    "price": "$",
+    "lat": 33.9443,
+    "lng": -83.4103,
+    "coordsVerified": false
   },
   {
     "id": 18,
     "name": "Zaxby's (Atlanta Hwy)",
     "category": "Chicken",
     "phone": "(706) 353-1030",
-    "address": { "street": "3704 Atlanta Hwy", "city": "Athens", "state": "GA", "zip": "30606" },
-    "price": "$"
+    "address": {
+      "street": "3704 Atlanta Hwy",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30606"
+    },
+    "price": "$",
+    "lat": 33.942,
+    "lng": -83.456,
+    "coordsVerified": false
   },
   {
     "id": 19,
     "name": "Waffle House (Downtown)",
     "category": "Breakfast & Brunch",
     "phone": "(706) 353-2171",
-    "address": { "street": "140 W Clayton St", "city": "Athens", "state": "GA", "zip": "30601" },
-    "price": "$"
+    "address": {
+      "street": "140 W Clayton St",
+      "city": "Athens",
+      "state": "GA",
+      "zip": "30601"
+    },
+    "price": "$",
+    "lat": 33.9584,
+    "lng": -83.377,
+    "coordsVerified": false
   }
 ]

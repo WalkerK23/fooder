@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fooder">
+  <rect width="512" height="512" rx="116" fill="#FFC93C"/>
+  <!-- card underneath, swiped away -->
+  <rect x="146" y="112" width="200" height="270" rx="34" fill="#1E2230" transform="rotate(-15 246 247)"/>
+  <!-- top card -->
+  <g transform="rotate(9 266 262)">
+    <rect x="166" y="127" width="200" height="270" rx="34" fill="#FFFFFF" stroke="#1E2230" stroke-width="14"/>
+    <!-- fork -->
+    <g fill="#E23A2E">
+      <rect x="221" y="178" width="16" height="70" rx="8"/>
+      <rect x="258" y="178" width="16" height="70" rx="8"/>
+      <rect x="295" y="178" width="16" height="70" rx="8"/>
+      <path d="M221 236 h90 v14 a45 45 0 0 1 -45 45 a45 45 0 0 1 -45 -45 z"/>
+      <rect x="254" y="280" width="24" height="84" rx="12"/>
+    </g>
+  </g>
+</svg>

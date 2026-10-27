@@ -1,5 +1,5 @@
-// Fooder Restaurant API
-// Serves restaurants from data/restaurants.json with simple filtering.
+// Fooder server
+// Serves the restaurant API (JSON) and the swipe web app (files in public/).
 // Uses only built-in Node modules, so there is nothing to install.
 
 const http = require("http");
@@ -7,14 +7,53 @@ const fs = require("fs");
 const path = require("path");
 
 const DATA_PATH = path.join(__dirname, "data", "restaurants.json");
+const PUBLIC_DIR = path.join(__dirname, "public");
 const loadRestaurants = () => JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+
+// Downtown Athens (College Ave & Clayton St). Used when no location is given.
+const DOWNTOWN = { lat: 33.9583, lng: -83.3757 };
+
+// Straight-line distance in miles between two lat/lng points (haversine formula).
+// Walking or driving distance will be a bit longer than this.
+function milesBetween(a, b) {
+  const R = 3958.8; // Earth's radius in miles
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
 
 function send(res, status, body) {
   res.writeHead(status, {
     "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": "*", // lets your app call this from anywhere
+    "Access-Control-Allow-Origin": "*", // lets an app on another site call this
   });
   res.end(JSON.stringify(body, null, 2));
+}
+
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
+};
+
+// Serve a file from public/, or index.html for "/".
+function sendFile(res, pathname) {
+  const rel = pathname === "/" ? "index.html" : pathname.slice(1);
+  const file = path.normalize(path.join(PUBLIC_DIR, rel));
+  if (!file.startsWith(PUBLIC_DIR)) return send(res, 404, { error: "Not found" });
+  fs.readFile(file, (err, data) => {
+    if (err) return send(res, 404, { error: "Route not found" });
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+    res.end(data);
+  });
 }
 
 const server = http.createServer((req, res) => {
@@ -24,18 +63,34 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const parts = url.pathname.split("/").filter(Boolean); // e.g. ["restaurants", "3"]
 
-  // GET /  -> health check
-  if (parts.length === 0) {
+  // GET /health  -> health check
+  if (parts[0] === "health" && parts.length === 1) {
     return send(res, 200, { name: "Fooder API", status: "ok" });
   }
 
-  // GET /categories  -> unique food categories (for the preferences screen)
+  // GET /categories  -> unique food categories
   if (parts[0] === "categories" && parts.length === 1) {
     const categories = [...new Set(loadRestaurants().map((r) => r.category))].sort();
     return send(res, 200, categories);
   }
 
   if (parts[0] === "restaurants") {
+    // GET /restaurants/nearby?lat=33.95&lng=-83.37&radius=10
+    // Restaurants within `radius` miles (default 10), closest first, with distance added.
+    if (parts[1] === "nearby" && parts.length === 2) {
+      const lat = Number(url.searchParams.get("lat") ?? DOWNTOWN.lat);
+      const lng = Number(url.searchParams.get("lng") ?? DOWNTOWN.lng);
+      const radius = Number(url.searchParams.get("radius") ?? 10);
+      if (![lat, lng, radius].every(Number.isFinite)) {
+        return send(res, 400, { error: "lat, lng and radius must be numbers" });
+      }
+      const results = loadRestaurants()
+        .map((r) => ({ ...r, distanceMiles: Math.round(milesBetween({ lat, lng }, r) * 10) / 10 }))
+        .filter((r) => r.distanceMiles <= radius)
+        .sort((a, b) => a.distanceMiles - b.distanceMiles);
+      return send(res, 200, results);
+    }
+
     // GET /restaurants/:id
     if (parts.length === 2) {
       const restaurant = loadRestaurants().find((r) => r.id === Number(parts[1]));
@@ -63,8 +118,9 @@ const server = http.createServer((req, res) => {
     return send(res, 200, results);
   }
 
-  send(res, 404, { error: "Route not found" });
+  // Anything else: the web app's files
+  sendFile(res, url.pathname);
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Fooder API running on http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Fooder running on http://localhost:${PORT}`));
