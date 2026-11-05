@@ -123,6 +123,7 @@ p { margin: 0; max-width: 62ch; }
 .next { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .next div { border: 3px solid var(--paper); border-radius: 22px; padding: 22px; min-width: 0; }
 .next p { color: #CFD2DB; font-size: 16px; }
+.next .wide { grid-column: 1 / -1; }
 .money { margin-top: 28px; font-size: 17px; color: #CFD2DB; }
 .money strong { color: var(--paper); }
 
@@ -297,8 +298,9 @@ footer { padding-block: 40px; }
     <h2>From class project to App Store</h2>
     <div class="next">
       <div><h3>More restaurants, more towns</h3><p>Grow past the first 19 Athens places, either by expanding the data or plugging into a restaurant data API, so Fooder works wherever you travel.</p></div>
+      <div><h3>Open now</h3><p>Show each place's hours and leave out the ones that are closed, so a traveler never swipes their way to a locked door.</p></div>
+      <div class="wide"><h3>Saved preferences, diets and allergies</h3><p>A profile that remembers favorite foods and places, diets like vegetarian, vegan, halal or gluten-free, and any food allergies, so Fooder can flag restaurants that may not work for you. Allergy flags are a heads-up, not a guarantee: always confirm with the restaurant.</p></div>
       <div><h3>Restaurant partners</h3><p>Show the working prototype to Athens owners and ask if they'd try a listing.</p></div>
-      <div><h3>Saved preferences and allergies</h3><p>A profile that remembers favorite food types and places, plus any food allergies, so Fooder can flag or skip restaurants that won't work for you.</p></div>
       <div><h3>Reviews</h3><p>Pull in reviews or collect Fooder's own.</p></div>
     </div>
     <p class="money"><strong>How it could make money:</strong> ads, an ad-free subscription, and paid placement for local restaurants once people are using it. A classmate suggested a commission on referred customers, which is still to be tested.</p>
