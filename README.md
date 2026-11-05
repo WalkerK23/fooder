@@ -2,6 +2,8 @@
 
 Swipe through Athens restaurants and pick one fast. Built for ENTR 5500.
 
+**Try it:** https://fooder-api-30kv.onrender.com · **About the project:** https://fooder-api-30kv.onrender.com/about
+
 Everything lives in `api/`: one Node server (no dependencies) that serves both the restaurant API and the swipe web app.
 
 ```
