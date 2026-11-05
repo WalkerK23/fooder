@@ -27,11 +27,19 @@
         <p class="lede">Swipe through places near you. Tap the one you want.</p>
       </div>
       <div class="start-actions">
+        <div class="test-banner" id="test-banner" hidden>
+          <label for="tester-note"><span class="test-pill">Test mode</span> Tester note</label>
+          <input id="tester-note" type="text" placeholder="e.g. P3, junior" autocomplete="off">
+          <p class="hint">Fill this in before each run. The timer starts when the tester taps a start button.</p>
+        </div>
         <button class="btn btn-ink" id="use-location">Use my location</button>
         <button class="btn btn-plain" id="use-downtown">Start from downtown Athens</button>
         <p class="hint" id="start-msg" role="status"></p>
       </div>
-      <button class="link" id="open-log">Test results</button>
+      <div class="start-links">
+        <a class="link" href="/about">About this project</a>
+        <button class="link" id="open-log">Test results</button>
+      </div>
     </section>
 
     <!-- Deck -->
@@ -66,10 +74,13 @@
           <span class="stat-num" id="picked-time"></span>
           <span class="stat-label" id="picked-swipes"></span>
         </div>
+        <p class="hint saved-note" id="saved-note"></p>
       </div>
       <div class="picked-actions">
         <a class="btn btn-ink" id="directions" target="_blank" rel="noopener">Get directions</a>
+        <button class="btn btn-plain" id="share">Send to the group chat</button>
         <a class="btn btn-plain" id="call">Call</a>
+        <p class="hint share-msg" id="share-msg" role="status"></p>
         <button class="link" id="again">Pick again</button>
       </div>
     </section>
@@ -82,9 +93,10 @@
         </button>
       </header>
       <h2 id="log-title" class="log-title">Test results</h2>
-      <p class="hint">Each pick on this phone is timed from the first card to "Eat here". Add a note (like the tester's initials) before each run.</p>
-      <label class="note-field">Tester note
-        <input id="tester-note" type="text" placeholder="e.g. P3, junior" autocomplete="off">
+      <p class="hint">With test mode on, each run is timed from the tester's tap on a start button to "Eat here" and saved on this phone. With it off, nothing is saved, so Demo Day guests won't mix into your results.</p>
+      <label class="switch" for="test-mode">
+        <input type="checkbox" id="test-mode">
+        <span>Test mode</span>
       </label>
       <div class="log-table-wrap"><table class="log-table" id="log-table"></table></div>
       <div class="log-actions">

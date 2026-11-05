@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fooder Table Card</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* Printable Demo Day table card: one letter-size page, QR in the middle. */
+  :root { --mustard: #FFC93C; --ink: #1E2230; --paper: #FFFFFF; --font: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EDEDED; font-family: var(--font); color: var(--ink); }
+  .page { width: 8.5in; max-width: 100%; min-height: 11in; margin: 24px auto; background: var(--mustard); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 48px 32px; text-align: center; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 96px; height: 96px; }
+  .wordmark { font-size: 120px; font-weight: 800; letter-spacing: -0.07em; line-height: 0.85; margin: 0; }
+  .tagline { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .qr { background: var(--paper); border: 6px solid var(--ink); border-radius: 32px; padding: 28px; width: 4in; max-width: 90%; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .scan { font-size: 28px; font-weight: 800; margin: 0; }
+  .url { font-size: 20px; margin: 0; }
+  .tip { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 14px; color: #555; }
+  @media print {
+    body { background: var(--mustard); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin: 0; width: auto; min-height: 100vh; }
+    .tip { display: none; }
+    @page { size: letter; margin: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand"><img src="icon.svg" alt=""><h1 class="wordmark">fooder</h1></div>
+    <p class="tagline">Swipe. Tap. Eat.</p>
+    <div class="qr" id="qr" aria-label="QR code that opens the Fooder app"></div>
+    <p class="scan">Scan to pick a restaurant</p>
+    <p class="url" id="url"></p>
+  </main>
+  <p class="tip">Print this page (Cmd/Ctrl + P) for your Demo Day table.</p>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    const appUrl = location.origin + "/";
+    document.getElementById("url").textContent = appUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(appUrl);
+      qr.make();
+      document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    } catch (e) {
+      document.getElementById("qr").textContent = "QR code didn't load. Check your connection and refresh.";
+    }
+  </script>
+</body>
+</html>

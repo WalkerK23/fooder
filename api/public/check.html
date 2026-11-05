@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fooder Data Check</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  /* Working page for checking each restaurant's address and map pin by hand. */
+  :root { --mustard: #FFC93C; --ink: #1E2230; --soft: #545A6B; --paper: #FFFFFF; --ok: #2F8F5B; --rule: #E3E4E8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.4; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  ol { margin: 0 0 16px 20px; padding: 0; color: var(--soft); }
+  .r { border-top: 2px solid var(--rule); padding: 16px 0; display: grid; gap: 6px; }
+  .r h2 { font-size: 19px; margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--mustard); }
+  .badge.ok { background: var(--ok); color: var(--paper); }
+  .meta { color: var(--soft); }
+  .coords { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .links a { border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .err { color: #B3261E; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Restaurant data check</h1>
+    <ol>
+      <li>Tap <b>Pin from app</b> to see where the app thinks the restaurant is.</li>
+      <li>Tap <b>Search address</b> and compare. If the pins are more than a block apart, note it.</li>
+      <li>While you're on the map, confirm the place is still open.</li>
+      <li>Send Claude the ones that are closed or off, and they'll get fixed and marked verified.</li>
+    </ol>
+    <div id="list"><p class="meta">Loading…</p></div>
+  </div>
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    fetch("/restaurants")
+      .then((r) => r.json())
+      .then((rows) => {
+        document.getElementById("list").innerHTML = rows.map((r) => {
+          const addr = `${r.address.street}, ${r.address.city}, ${r.address.state} ${r.address.zip}`;
+          const pin = `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`;
+          const search = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ", " + addr)}`;
+          return `<div class="r">
+            <h2>${r.id}. ${esc(r.name)} <span class="badge ${r.coordsVerified ? "ok" : ""}">${r.coordsVerified ? "Verified" : "Not checked"}</span></h2>
+            <div class="meta">${esc(r.category)} · ${esc(r.price)} · ${esc(addr)} · ${esc(r.phone)}</div>
+            <div class="coords">${r.lat}, ${r.lng}</div>
+            <div class="links"><a href="${pin}" target="_blank" rel="noopener">Pin from app</a><a href="${search}" target="_blank" rel="noopener">Search address</a></div>
+          </div>`;
+        }).join("");
+      })
+      .catch(() => { document.getElementById("list").innerHTML = '<p class="err">Couldn\'t load restaurants. Refresh to try again.</p>'; });
+  </script>
+</body>
+</html>

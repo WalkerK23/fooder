@@ -45,8 +45,10 @@ const TYPES = {
 };
 
 // Serve a file from public/, or index.html for "/".
+// Pages work without ".html" too, so /about serves about.html.
 function sendFile(res, pathname) {
-  const rel = pathname === "/" ? "index.html" : pathname.slice(1);
+  let rel = pathname === "/" ? "index.html" : pathname.slice(1);
+  if (!path.extname(rel)) rel += ".html";
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
   if (!file.startsWith(PUBLIC_DIR)) return send(res, 404, { error: "Not found" });
   fs.readFile(file, (err, data) => {
@@ -58,7 +60,10 @@ function sendFile(res, pathname) {
 
 const server = http.createServer((req, res) => {
   if (req.method === "OPTIONS") return send(res, 204, {});
-  if (req.method !== "GET") return send(res, 405, { error: "Only GET is supported" });
+  // HEAD is answered like GET (Node leaves out the body), so uptime checkers work.
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    return send(res, 405, { error: "Only GET is supported" });
+  }
 
   const url = new URL(req.url, `http://${req.headers.host}`);
   const parts = url.pathname.split("/").filter(Boolean); // e.g. ["restaurants", "3"]

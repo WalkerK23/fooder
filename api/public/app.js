@@ -33,6 +33,7 @@ let swipes = 0;
 let startedAt = 0;
 let clockTimer = null;
 let origin = DOWNTOWN;
+let runNote = "";         // tester note for the current timed run (test mode only)
 
 // ---- Helpers ----
 const $ = (id) => document.getElementById(id);
@@ -61,8 +62,33 @@ function writeLog(rows) {
   try { localStorage.setItem("fooder-log", JSON.stringify(rows)); } catch { /* storage blocked */ }
 }
 
+// Test mode: only runs started in test mode are timed into the log,
+// and each one needs a tester note first.
+function isTestMode() {
+  try { return localStorage.getItem("fooder-test-mode") === "on"; } catch { return false; }
+}
+function setTestMode(on) {
+  try { localStorage.setItem("fooder-test-mode", on ? "on" : "off"); } catch { /* storage blocked */ }
+  updateStartScreen();
+}
+function updateStartScreen() {
+  const testing = isTestMode();
+  $("test-banner").hidden = !testing;
+  const ready = !testing || $("tester-note").value.trim() !== "";
+  $("use-location").disabled = !ready;
+  $("use-downtown").disabled = !ready;
+}
+
+const median = (nums) => {
+  const s = [...nums].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+};
+
 // ---- Loading ----
-async function loadDeck(from) {
+// `runStart` is when the person tapped a start button, so the timer includes
+// waiting for location and loading, the same as a stopwatch would.
+async function loadDeck(from, runStart = Date.now()) {
   origin = from;
   $("start-msg").textContent = "Finding places near you…";
   const url = `/restaurants/nearby?lat=${from.lat}&lng=${from.lng}&radius=${RADIUS_MILES}`;
@@ -90,24 +116,30 @@ async function loadDeck(from) {
   likedCategories = {};
   likedPrices = {};
   swipes = 0;
-  startedAt = Date.now();
+  startedAt = runStart;
   clearInterval(clockTimer);
   clockTimer = setInterval(() => {
     $("clock").textContent = formatSeconds((Date.now() - startedAt) / 1000);
   }, 250);
-  $("clock").textContent = "0:00";
+  $("clock").textContent = formatSeconds((Date.now() - startedAt) / 1000);
   show("deck-screen");
   renderDeck();
 }
 
+function beginRun() {
+  runNote = isTestMode() ? $("tester-note").value.trim() : "";
+  return Date.now();
+}
+
 function useMyLocation() {
-  if (!navigator.geolocation) return loadDeck(DOWNTOWN);
+  const runStart = beginRun();
+  if (!navigator.geolocation) return loadDeck(DOWNTOWN, runStart);
   $("start-msg").textContent = "Asking for your location…";
   navigator.geolocation.getCurrentPosition(
-    (pos) => loadDeck({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "you" }),
+    (pos) => loadDeck({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "you" }, runStart),
     () => {
       $("start-msg").textContent = "Location is off, so starting from downtown Athens.";
-      setTimeout(() => loadDeck(DOWNTOWN), 900);
+      setTimeout(() => loadDeck(DOWNTOWN, runStart), 900);
     },
     { timeout: 8000, maximumAge: 60000 }
   );
@@ -163,7 +195,7 @@ function renderDeck() {
         <p>Go through them again and pick one this time.</p>
         <button class="btn btn-ink" id="restart">Go again</button>
       </div>`;
-    $("restart").onclick = () => loadDeck(origin);
+    $("restart").onclick = () => loadDeck(origin, startedAt); // same decision, so the clock keeps running
     return;
   }
   controls.forEach((b) => (b.disabled = false));
@@ -231,19 +263,57 @@ function pick() {
     : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
   $("call").href = `tel:${r.phone.replace(/[^\d+]/g, "")}`;
   $("call").textContent = `Call ${r.phone}`;
+  picked = r;
+  $("share-msg").textContent = "";
 
-  const rows = readLog();
-  rows.push({
-    when: new Date().toISOString(),
-    note: $("tester-note").value.trim(),
-    seconds,
-    swipes,
-    pick: r.name,
-    start: origin === DOWNTOWN ? "downtown" : "my location",
-  });
-  writeLog(rows);
+  if (runNote) {
+    const rows = readLog();
+    rows.push({
+      when: new Date().toISOString(),
+      note: runNote,
+      seconds,
+      swipes,
+      pick: r.name,
+      start: origin === DOWNTOWN ? "downtown" : "my location",
+    });
+    writeLog(rows);
+    $("saved-note").textContent = `Saved as test run "${runNote}".`;
+    $("tester-note").value = ""; // next tester has to enter their own note
+    runNote = "";
+  } else {
+    $("saved-note").textContent = "";
+  }
 
   show("picked");
+}
+
+// ---- Send to the group chat ----
+let picked = null;
+
+function shareText(r) {
+  const where = encodeURIComponent(`${r.name}, ${addressLine(r)}`);
+  return `Let's eat at ${r.name}! ${addressLine(r)}\n` +
+    `Directions: https://www.google.com/maps/search/?api=1&query=${where}\n` +
+    `Picked with Fooder: ${location.origin}`;
+}
+
+async function sharePick() {
+  if (!picked) return;
+  const text = shareText(picked);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `Let's eat at ${picked.name}`, text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // they closed the share sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    $("share-msg").textContent = "Copied. Paste it into your group chat.";
+  } catch {
+    $("share-msg").textContent = "Couldn't copy on this browser. Long-press the address to copy it.";
+  }
 }
 
 // ---- Dragging ----
@@ -299,7 +369,7 @@ function renderLog() {
     table.innerHTML = `<tr><td>No timed picks yet. Each time someone taps "Eat here", it shows up here.</td></tr>`;
     return;
   }
-  const avg = Math.round(rows.reduce((t, r) => t + r.seconds, 0) / rows.length);
+  const mid = Math.round(median(rows.map((r) => r.seconds)));
   table.innerHTML =
     `<tr><th>Note</th><th>Time</th><th>Swipes</th><th>Pick</th></tr>` +
     rows.map((r) => `<tr>
@@ -307,7 +377,7 @@ function renderLog() {
       <td class="num">${formatSeconds(r.seconds)}</td>
       <td class="num">${r.swipes}</td>
       <td>${escapeHtml(r.pick)}</td></tr>`).join("") +
-    `<tr><th>Average (${rows.length})</th><th class="num">${formatSeconds(avg)}</th><th></th><th></th></tr>`;
+    `<tr><th>Median (${rows.length})</th><th class="num">${formatSeconds(mid)}</th><th></th><th></th></tr>`;
 }
 
 async function copyLog() {
@@ -326,15 +396,20 @@ async function copyLog() {
 
 // ---- Wire up ----
 $("use-location").onclick = useMyLocation;
-$("use-downtown").onclick = () => loadDeck(DOWNTOWN);
+$("use-downtown").onclick = () => loadDeck(DOWNTOWN, beginRun());
 $("btn-pass").onclick = pass;
 $("btn-more").onclick = moreLikeThis;
 $("btn-eat").onclick = pick;
-$("home").onclick = () => { clearInterval(clockTimer); show("start"); };
-$("again").onclick = () => show("start");
-$("open-log").onclick = () => { renderLog(); show("log"); };
-$("log-back").onclick = () => show("start");
+$("home").onclick = () => { clearInterval(clockTimer); updateStartScreen(); show("start"); };
+$("again").onclick = () => { updateStartScreen(); show("start"); };
+$("share").onclick = sharePick;
+$("open-log").onclick = () => { $("test-mode").checked = isTestMode(); renderLog(); show("log"); };
+$("log-back").onclick = () => { updateStartScreen(); show("start"); };
+$("test-mode").onchange = (e) => setTestMode(e.target.checked);
+$("tester-note").oninput = updateStartScreen;
 $("copy-log").onclick = copyLog;
 $("clear-log").onclick = () => {
   if (confirm("Delete all saved test results on this phone?")) { writeLog([]); renderLog(); }
 };
+
+updateStartScreen();

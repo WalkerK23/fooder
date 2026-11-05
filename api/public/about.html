@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fooder Project Page</title>
+<meta name="description" content="Fooder: swipe through Athens restaurants and pick one fast. An ENTR 5000 project at UGA.">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: the app's own mustard-and-ink identity; one narrow reading column with full-width colored bands, the swipe card as the hero object. Single deliberate light look, matching the app. */
+:root {
+  --mustard: #FFC93C;
+  --mustard-deep: #F2B21B;
+  --ketchup: #E23A2E;
+  --pickle: #2F8F5B;
+  --ink: #1E2230;
+  --ink-soft: #4A5062;
+  --paper: #FFFFFF;
+  --rule: #E6E2D3;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 72px; }
+.band-mustard { background: var(--mustard); }
+.band-ink { background: var(--ink); color: var(--paper); }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.035em; line-height: 1; }
+h2 { font-size: clamp(34px, 6vw, 52px); font-weight: 800; margin-bottom: 20px; }
+h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+p { margin: 0; max-width: 62ch; }
+.label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.band-ink .label { color: var(--mustard); }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Nav */
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.05em; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; }
+.nav .label { color: var(--ink); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding-block: 40px 80px; }
+.hero > * { min-width: 0; }
+.wordmark { font-size: clamp(76px, 15vw, 150px); font-weight: 800; letter-spacing: -0.07em; line-height: 0.85; margin-bottom: 24px; }
+.lede { font-size: clamp(22px, 3vw, 28px); line-height: 1.25; letter-spacing: -0.01em; max-width: 20ch; margin-bottom: 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 3px solid var(--ink); font-weight: 600; font-size: 18px; text-decoration: none; }
+.btn-ink { background: var(--ink); color: var(--mustard); }
+.btn-plain { background: transparent; color: var(--ink); }
+.btn:active { transform: translateY(2px); }
+.note { font-size: 15px; color: var(--ink-soft); margin-top: 14px; }
+
+/* Swipe card hero object */
+.deck { position: relative; width: min(100%, 320px); aspect-ratio: 3 / 4; max-width: 100%; margin: 0 auto; }
+.card { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 28px; background: var(--paper); display: flex; flex-direction: column; overflow: hidden; }
+.card.behind { background: var(--ink); transform: rotate(-7deg) translateX(-14px); }
+.card.top { transform: rotate(4deg); animation: nudge 3.6s ease-in-out 0.6s infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: rotate(4deg) translateX(0); } 80% { transform: rotate(9deg) translateX(18px); } }
+.card-art { flex: 1; background: var(--mustard-deep); border-bottom: 3px solid var(--ink); display: grid; place-items: center; position: relative; }
+.card-art svg { width: 38%; }
+.stamp { position: absolute; top: 18px; left: 16px; font-weight: 800; font-size: 20px; color: var(--pickle); border: 4px solid currentColor; border-radius: 12px; padding: 0 10px; background: var(--paper); transform: rotate(-10deg); }
+.card-body { padding: 16px 18px 20px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.tag { border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: 14px; font-weight: 600; }
+.card-name { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 6px; }
+.card-where { font-size: 15px; color: var(--ink-soft); }
+
+/* Video */
+.video { border: 3px dashed var(--ink); border-radius: 28px; aspect-ratio: 16 / 9; max-width: 100%; display: grid; place-items: center; text-align: center; padding: 24px; background: var(--paper); }
+.video p { margin: 0 auto; }
+.video .big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+
+/* Problem */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.split > * { min-width: 0; }
+.quote { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; border-left: 6px solid var(--ketchup); padding-left: 20px; }
+.quote-by { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin-top: 12px; padding-left: 26px; }
+.apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.apps span { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 15px; font-weight: 600; }
+
+/* How it works */
+.gestures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+.gesture { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gesture .move { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.g-pass .move { color: var(--ketchup); }
+.g-more .move { color: var(--pickle); }
+.g-pick .move { color: var(--ink); }
+.gesture p { font-size: 16px; color: var(--ink-soft); }
+.rule-line { font-family: var(--mono); font-size: 14px; background: var(--mustard); border-radius: 8px; padding: 2px 8px; color: var(--ink); align-self: flex-start; }
+
+/* Test */
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; margin-top: 8px; }
+.test-cell { padding: 22px; border-right: 3px solid var(--ink); min-width: 0; }
+.test-cell:last-child { border-right: 0; }
+.test-num { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; margin: 8px 0 6px; }
+.test-num.pending { color: var(--ink-soft); }
+.test-cell p { font-size: 15px; color: var(--ink-soft); }
+.decision { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.decision div { border-top: 3px solid var(--ink); padding-top: 10px; min-width: 0; }
+.decision strong { display: block; font-size: 18px; }
+.decision span { font-size: 15px; color: var(--ink-soft); }
+
+/* Timeline */
+.timeline { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-top: 2px solid var(--rule); }
+.timeline li:last-child { border-bottom: 2px solid var(--rule); }
+.timeline li > * { min-width: 0; }
+.when { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); padding-top: 4px; }
+.timeline p { font-size: 17px; color: var(--ink-soft); }
+.now { background: var(--mustard); }
+.now .when { color: var(--ink); }
+
+/* Next */
+.next { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+.next div { border: 3px solid var(--paper); border-radius: 22px; padding: 22px; min-width: 0; }
+.next p { color: #CFD2DB; font-size: 16px; }
+.money { margin-top: 28px; font-size: 17px; color: #CFD2DB; }
+.money strong { color: var(--paper); }
+
+/* QR */
+.qr-row { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+.qr-box { background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; padding: 16px; width: 220px; max-width: 100%; }
+.qr-box svg { display: block; width: 100%; height: auto; }
+.qr-url { font-family: var(--mono); font-size: 15px; word-break: break-all; }
+
+/* Footer */
+footer { padding-block: 40px; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .band { padding-block: 52px; }
+  .hero, .split { grid-template-columns: 1fr; gap: 36px; }
+  .hero { padding-block: 16px 56px; }
+  .gestures, .decision, .next { grid-template-columns: 1fr; }
+  .test-grid { grid-template-columns: 1fr; }
+  .test-cell { border-right: 0; border-bottom: 3px solid var(--ink); }
+  .test-cell:last-child { border-bottom: 0; }
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .card.top { animation: none; } }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="116" fill="#FFC93C"/>
+    <rect x="146" y="112" width="200" height="270" rx="34" fill="#1E2230" transform="rotate(-15 246 247)"/>
+    <g transform="rotate(9 266 262)">
+      <rect x="166" y="127" width="200" height="270" rx="34" fill="#FFFFFF" stroke="#1E2230" stroke-width="14"/>
+      <g fill="#E23A2E">
+        <rect x="221" y="178" width="16" height="70" rx="8"/><rect x="258" y="178" width="16" height="70" rx="8"/><rect x="295" y="178" width="16" height="70" rx="8"/>
+        <path d="M221 236 h90 v14 a45 45 0 0 1 -45 45 a45 45 0 0 1 -45 -45 z"/><rect x="254" y="280" width="24" height="84" rx="12"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="fork" viewBox="221 178 90 186">
+    <g fill="#E23A2E">
+      <rect x="221" y="178" width="16" height="70" rx="8"/><rect x="258" y="178" width="16" height="70" rx="8"/><rect x="295" y="178" width="16" height="70" rx="8"/>
+      <path d="M221 236 h90 v14 a45 45 0 0 1 -45 45 a45 45 0 0 1 -45 -45 z"/><rect x="254" y="280" width="24" height="84" rx="12"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="band-mustard">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>fooder</a>
+      <span class="label">ENTR 5000 · Fall 2026 · UGA</span>
+    </nav>
+    <div class="hero" id="top">
+      <div>
+        <h1 class="wordmark">fooder</h1>
+        <p class="lede">Swipe through Athens restaurants and pick one fast.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="/">Try the app</a>
+          <a class="btn btn-plain" href="#video">Watch the demo</a>
+        </div>
+        <p class="note">Works in any phone browser. No download needed.</p>
+      </div>
+      <div class="deck" aria-hidden="true">
+        <div class="card behind"></div>
+        <div class="card top">
+          <div class="card-art"><span class="stamp">MORE</span><svg><use href="#fork"/></svg></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag">Latin-Asian Fusion</span><span class="tag">$</span></div>
+            <div class="card-name">Taqueria Tsunami</div>
+            <div class="card-where"><strong>Downtown</strong> · 320 E Clayton St</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="video">
+  <div class="wrap stack">
+    <span class="label">Demo video</span>
+    <h2>See it in 90 seconds</h2>
+    <div class="video">
+      <div>
+        <p class="big">Video coming after Demo Day</p>
+        <p>A 30 to 90 second walkthrough: the problem, a few swipes, and a pick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-mustard">
+  <div class="wrap split">
+    <div class="stack">
+      <span class="label">The problem</span>
+      <h2>"Where should we eat?" takes too long.</h2>
+      <p>Athens has plenty of good places to eat, but choosing one means bouncing between apps, reading reviews and arguing in the group chat. Fooder asks a narrower question: can a swipe deck get someone to a decision faster than the tools they already use?</p>
+    </div>
+    <div class="stack">
+      <p class="quote">I want to figure out if this is something that could save them time and if it's something they would actually use.</p>
+      <p class="quote-by">My Sprint 3 question</p>
+      <p style="margin-top:12px">What people use today:</p>
+      <div class="apps"><span>Apple Maps</span><span>Google Maps</span><span>Safari</span><span>Yelp reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-ink">
+  <div class="wrap stack">
+    <span class="label">How it works</span>
+    <h2>Three moves. One pick.</h2>
+    <p style="color:#CFD2DB">Start from your location or downtown Athens. Fooder deals out nearby restaurants one card at a time, closest first.</p>
+    <div class="gestures">
+      <div class="gesture g-pass">
+        <span class="move">Swipe left</span>
+        <h3>Pass</h3>
+        <p>Not feeling it. That kind of food drops lower in the deck.</p>
+        <span class="rule-line">category −1</span>
+      </div>
+      <div class="gesture g-more">
+        <span class="move">Swipe right</span>
+        <h3>More like this</h3>
+        <p>Similar food at a similar price moves to the front.</p>
+        <span class="rule-line">category +2 · price +1</span>
+      </div>
+      <div class="gesture g-pick">
+        <span class="move">Tap</span>
+        <h3>Eat here</h3>
+        <p>Get directions in Apple or Google Maps, or call the restaurant.</p>
+        <span class="rule-line">timer stops</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack">
+    <span class="label">The test</span>
+    <h2>Is it actually faster?</h2>
+    <p>Ten people pick a restaurant twice: once their usual way, once with Fooder. Both are timed. The app times every pick from the first card to "Eat here" and saves the results on the test phone.</p>
+    <div class="test-grid">
+      <div class="test-cell"><span class="label">Usual way</span><div class="test-num pending">—</div><p>Median time to pick with Maps, Safari or Yelp</p></div>
+      <div class="test-cell"><span class="label">With Fooder</span><div class="test-num pending">—</div><p>Median time from first card to "Eat here"</p></div>
+      <div class="test-cell"><span class="label">Speed-up</span><div class="test-num pending">—</div><p>Results in progress, November 2026</p></div>
+    </div>
+    <p style="margin-top:12px"><strong>Decision rule, set before testing:</strong></p>
+    <div class="decision">
+      <div><strong>Persist</strong><span>if Fooder is 1.5–2× faster</span></div>
+      <div><strong>Pivot the marketing</strong><span>if Fooder takes longer</span></div>
+      <div><strong>Stop</strong><span>not on the table</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap stack">
+    <span class="label">How it came together</span>
+    <h2>Four sprints</h2>
+    <ol class="timeline">
+      <li><span class="when">Sprints 1–2<br>Sept – Oct 13</span><div><h3>Idea and plan</h3><p>Tinder-style restaurant picker, Athens first. Talked with potential customers and presented a test plan with persist, pivot and stop thresholds.</p></div></li>
+      <li><span class="when">Oct 1</span><div><h3>First API</h3><p>A small Node server on Render with 19 Athens restaurants and routes to filter by category, price and name.</p></div></li>
+      <li><span class="when">Sprint 3<br>Oct 15–29</span><div><h3>The swipe app</h3><p>Added locations and a "nearby" search, built the swipe web app, the "more like this" ranking, and a built-in timer for testing.</p></div></li>
+      <li class="now"><span class="when">Sprint 4<br>Nov 3–17</span><div><h3>Put it in front of people</h3><p>Run the timed test with 10 people, then show it at Demo Day on November 17.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-ink">
+  <div class="wrap stack">
+    <span class="label">What's next</span>
+    <h2>From class project to App Store</h2>
+    <div class="next">
+      <div><h3>More restaurants</h3><p>Grow past the first 19, either by expanding the data or plugging into a restaurant data API.</p></div>
+      <div><h3>Restaurant partners</h3><p>Show the working prototype to Athens owners and ask if they'd try a listing.</p></div>
+      <div><h3>Saved preferences</h3><p>A profile that remembers favorite food types and places.</p></div>
+      <div><h3>Reviews</h3><p>Pull in reviews or collect Fooder's own.</p></div>
+    </div>
+    <p class="money"><strong>How it could make money:</strong> ads, an ad-free subscription, and paid placement for local restaurants once people are using it. A classmate suggested a commission on referred customers, which is still to be tested.</p>
+  </div>
+</section>
+
+<section class="band band-mustard">
+  <div class="wrap qr-row">
+    <div class="qr-box" id="qr" aria-label="QR code that opens the Fooder app"></div>
+    <div class="stack" style="flex:1;min-width:0">
+      <span class="label" style="color:var(--ink)">Try it now</span>
+      <h2 style="margin:0">Scan to pick lunch</h2>
+      <p class="qr-url" id="qr-url"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Built by Walker Kallbreier · Terry College of Business, University of Georgia</span>
+    <span>Code written with AI assistance (Claude) · ENTR 5000, Fall 2026</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  const appUrl = location.origin + "/";
+  document.getElementById("qr-url").textContent = appUrl.replace(/^https?:\/\//, "");
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(appUrl);
+    qr.make();
+    document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  } catch (e) {
+    document.getElementById("qr").hidden = true;
+  }
+</script>
+</body>
+</html>
