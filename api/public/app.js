@@ -287,7 +287,7 @@ function pick() {
   show("picked");
 }
 
-// ---- Send to the group chat ----
+// ---- Send to friends ----
 let picked = null;
 
 function shareText(r) {
@@ -310,7 +310,7 @@ async function sharePick() {
   }
   try {
     await navigator.clipboard.writeText(text);
-    $("share-msg").textContent = "Copied. Paste it into your group chat.";
+    $("share-msg").textContent = "Copied. Paste it into a message to your friends.";
   } catch {
     $("share-msg").textContent = "Couldn't copy on this browser. Long-press the address to copy it.";
   }
