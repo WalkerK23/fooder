@@ -108,6 +108,13 @@ p { margin: 0; max-width: 62ch; }
 .decision strong { display: block; font-size: 18px; }
 .decision span { font-size: 15px; color: var(--ink-soft); }
 
+/* Learning */
+.learnings { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.learnings li { border-top: 3px solid var(--ink); padding-top: 12px; min-width: 0; }
+.learnings strong { display: block; font-size: 19px; margin-bottom: 4px; }
+.learnings span { font-size: 16px; color: var(--ink-soft); }
+@media (max-width: 760px) { .learnings { grid-template-columns: 1fr; } }
+
 /* Timeline */
 .timeline { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
 .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-top: 2px solid var(--rule); }
@@ -280,13 +287,26 @@ footer { padding-block: 40px; }
 
 <section class="band" style="padding-top:0">
   <div class="wrap stack">
+    <span class="label">What I learned</span>
+    <h2>What changed along the way</h2>
+    <ul class="learnings">
+      <li><strong>The answer to my question was yes</strong><span>People picked a place in 29 seconds with Fooder versus 52 their usual way. That's 1.8× faster, which meets the 1.5–2× rule I set before testing, so by my own rule the answer is to persist.</span></li>
+      <li><strong>The audience got bigger</strong><span>I started with Athens students deciding where to eat. Along the way I saw a second group: people who are new to a town or traveling and don't know the area at all.</span></li>
+      <li><strong>Ship something people can try</strong><span>I built a web app first instead of going straight to the App Store, so anyone could test it on their phone and I could show it at Demo Day.</span></li>
+      <li><strong>Stay focused on one person deciding fast</strong><span>Ideas like group voting came up, but that's not what Fooder is built for. Next steps are about making one person's pick faster and safer: open-now hours, diets and allergies.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap stack">
     <span class="label">How it came together</span>
     <h2>Four sprints</h2>
     <ol class="timeline">
       <li><span class="when">Sprints 1–2<br>Sept – Oct 13</span><div><h3>Idea and plan</h3><p>Tinder-style restaurant picker, Athens first. Talked with potential customers and presented a test plan with persist, pivot and stop thresholds.</p></div></li>
       <li><span class="when">Oct 1</span><div><h3>First API</h3><p>A small Node server on Render with 19 Athens restaurants and routes to filter by category, price and name.</p></div></li>
       <li><span class="when">Sprint 3<br>Oct 15–29</span><div><h3>The swipe app</h3><p>Added locations and a "nearby" search, built the swipe web app, the "more like this" ranking, and a built-in timer for testing.</p></div></li>
-      <li class="now"><span class="when">Sprint 4<br>Nov 3–17</span><div><h3>Put it in front of people</h3><p>Run the timed test with 50 people, then show it at Demo Day on November 17.</p></div></li>
+      <li class="now"><span class="when">Sprint 4<br>Nov 3–17</span><div><h3>Put it in front of people</h3><p>Ran the timed speed test, added sharing and a test mode to the app, and showed Fooder at Demo Day on November 17.</p></div></li>
     </ol>
   </div>
 </section>
