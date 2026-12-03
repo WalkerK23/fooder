@@ -40,20 +40,51 @@ const TYPES = {
   ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
   ".json": "application/json",
   ".webmanifest": "application/manifest+json",
 };
 
 // Serve a file from public/, or index.html for "/".
 // Pages work without ".html" too, so /about serves about.html.
-function sendFile(res, pathname) {
+function sendFile(req, res, pathname) {
   let rel = pathname === "/" ? "index.html" : pathname.slice(1);
   if (!path.extname(rel)) rel += ".html";
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
   if (!file.startsWith(PUBLIC_DIR)) return send(res, 404, { error: "Not found" });
+  const type = TYPES[path.extname(file)] || "application/octet-stream";
+
+  // Video is streamed in pieces (HTTP Range requests); iPhone Safari won't play it otherwise.
+  if (path.extname(file) === ".mp4") {
+    return fs.stat(file, (err, stat) => {
+      if (err) return send(res, 404, { error: "Route not found" });
+      const size = stat.size;
+      const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+      if (!m || (m[1] === "" && m[2] === "")) {
+        res.writeHead(200, { "Content-Type": type, "Content-Length": size, "Accept-Ranges": "bytes" });
+        return fs.createReadStream(file).pipe(res);
+      }
+      let start = m[1] === "" ? size - Number(m[2]) : Number(m[1]);
+      let end = m[1] === "" || m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+      if (start < 0) start = 0;
+      if (start > end || start >= size) {
+        res.writeHead(416, { "Content-Range": `bytes */${size}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        "Content-Type": type,
+        "Content-Length": end - start + 1,
+        "Content-Range": `bytes ${start}-${end}/${size}`,
+        "Accept-Ranges": "bytes",
+      });
+      fs.createReadStream(file, { start, end }).pipe(res);
+    });
+  }
+
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, { error: "Route not found" });
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": type });
     res.end(data);
   });
 }
@@ -124,7 +155,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Anything else: the web app's files
-  sendFile(res, url.pathname);
+  sendFile(req, res, url.pathname);
 });
 
 const PORT = process.env.PORT || 3000;

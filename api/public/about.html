@@ -75,9 +75,8 @@ p { margin: 0; max-width: 62ch; }
 .card-where { font-size: 15px; color: var(--ink-soft); }
 
 /* Video */
-.video { border: 3px dashed var(--ink); border-radius: 28px; aspect-ratio: 16 / 9; max-width: 100%; display: grid; place-items: center; text-align: center; padding: 24px; background: var(--paper); }
-.video p { margin: 0 auto; }
-.video .big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.video-wrap { display: flex; justify-content: center; }
+.video-player { display: block; width: min(100%, 380px); aspect-ratio: 9 / 16; max-width: 100%; border: 3px solid var(--ink); border-radius: 28px; background: var(--ink); object-fit: cover; }
 
 /* Problem */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -206,12 +205,12 @@ footer { padding-block: 40px; }
 <section class="band" id="video">
   <div class="wrap stack">
     <span class="label">Demo video</span>
-    <h2>See it in 90 seconds</h2>
-    <div class="video">
-      <div>
-        <p class="big">Video coming after Demo Day</p>
-        <p>A 30 to 90 second walkthrough: the problem, a few swipes, and a pick.</p>
-      </div>
+    <h2>See it in action</h2>
+    <div class="video-wrap">
+      <video class="video-player" controls playsinline preload="metadata" poster="fooder-demo-poster.jpg" aria-label="Fooder demo video">
+        <source src="fooder-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="fooder-demo.mp4">Download it here.</a>
+      </video>
     </div>
   </div>
 </section>
